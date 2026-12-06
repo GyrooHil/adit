@@ -1,5 +1,5 @@
 // Isi dengan tautan Google Drive, YouTube, atau file video (.mp4) untuk menayangkan video pembelajaran.
-export const LEARNING_VIDEO_URL = 'https://drive.google.com/file/d/1EG08gvV1BOsLoGtyLjAvEFXRubSH0T9Q/view?usp=sharing';
+export const LEARNING_VIDEO_URL = 'https://youtu.be/6kTR5B2_BWY';
 
 export interface ProductionRule {
   id: string;

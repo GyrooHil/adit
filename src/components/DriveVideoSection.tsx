@@ -34,7 +34,7 @@ function parseVideoSource(rawInput: string): VideoSource | null {
     const id = ytMatch[1];
     return {
       kind: 'youtube',
-      embedUrl: `https://www.youtube.com/embed/${id}`,
+      embedUrl: `https://www.youtube.com/embed/${id}?rel=0&playsinline=1`,
       viewUrl: `https://www.youtube.com/watch?v=${id}`,
     };
   }
@@ -64,15 +64,15 @@ export function DriveVideoSection() {
   return (
     <section
       id="video-pembelajaran"
-      className="max-w-7xl mx-auto px-4 lg:px-8 py-10 sm:py-12 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 lg:px-8 py-12 border-b border-outline-variant"
     >
-      <div className="flex flex-col gap-5 sm:gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1.5">
             <h2 className="font-headline text-2xl lg:text-4xl font-bold text-on-surface text-balance">
               Video Pembelajaran
             </h2>
-            <p className="font-body text-sm sm:text-base leading-relaxed text-on-surface-variant max-w-prose">
+            <p className="font-body text-base leading-relaxed text-on-surface-variant max-w-prose">
               Simak penjelasan video mengenai Context-Sensitive Grammar dan cara kerja pita terbatas pada Linear
               Bounded Automata sebelum mencoba simulator di bawah.
             </p>
@@ -82,16 +82,10 @@ export function DriveVideoSection() {
           </span>
         </div>
 
-        <div className="w-full max-w-5xl mx-auto bg-surface-container border border-outline-variant rounded-md p-2 sm:p-6 flex flex-col gap-3">
+        <div className="w-full max-w-5xl mx-auto bg-surface-container border border-outline-variant rounded-md p-3 sm:p-6 flex flex-col gap-3">
           {videoSource ? (
             <>
-              <div
-                className={`relative block w-full bg-black border border-outline-variant rounded overflow-hidden ${
-                  videoSource.kind === 'drive'
-                    ? 'h-[400px] sm:h-auto sm:aspect-video'
-                    : 'aspect-video'
-                }`}
-              >
+              <div className="relative block w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
                 {videoSource.kind === 'direct' ? (
                   <video
                     src={videoSource.embedUrl}
@@ -105,22 +99,22 @@ export function DriveVideoSection() {
                     src={videoSource.embedUrl}
                     title="Video Pembelajaran Context-Sensitive Grammar & LBA"
                     className="absolute inset-0 w-full h-full border-0"
-                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
-                    referrerPolicy="no-referrer-when-downgrade"
+                    referrerPolicy="strict-origin-when-cross-origin"
                   />
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 px-1 pt-1 text-xs text-on-surface-variant">
-                <span>Pemutar terasa sempit di layar HP?</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-on-surface-variant">
+                <span>Video Pembelajaran CSG &amp; LBA</span>
                 <a
                   href={videoSource.viewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-surface-container-high border border-outline-variant font-bold text-primary hover:border-primary transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary"
+                  className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary rounded"
                 >
-                  <span>Tonton Layar Penuh</span>
+                  <span>{videoSource.kind === 'youtube' ? 'Tonton di YouTube' : 'Buka Video'}</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
