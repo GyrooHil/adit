@@ -10,7 +10,7 @@ import { QuizSection } from './components/QuizSection';
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface overflow-x-clip">
       <Navbar />
       <main id="top" className="flex-1">
         <HeroSection />

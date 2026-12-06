@@ -1,10 +1,10 @@
-import { Film, PlayCircle } from 'lucide-react';
+import { ExternalLink, Film, PlayCircle } from 'lucide-react';
 import { LEARNING_VIDEO_URL } from '../data/chomskyContent';
 
 type VideoSource =
-  | { kind: 'drive'; embedUrl: string }
-  | { kind: 'youtube'; embedUrl: string }
-  | { kind: 'direct'; embedUrl: string };
+  | { kind: 'drive'; embedUrl: string; viewUrl: string }
+  | { kind: 'youtube'; embedUrl: string; viewUrl: string }
+  | { kind: 'direct'; embedUrl: string; viewUrl: string };
 
 function parseVideoSource(rawInput: string): VideoSource | null {
   const val = rawInput.trim();
@@ -18,9 +18,11 @@ function parseVideoSource(rawInput: string): VideoSource | null {
   for (const re of drivePatterns) {
     const match = val.match(re);
     if (match?.[1]) {
+      const id = match[1];
       return {
         kind: 'drive',
-        embedUrl: `https://drive.google.com/file/d/${match[1]}/preview`,
+        embedUrl: `https://drive.google.com/file/d/${id}/preview`,
+        viewUrl: `https://drive.google.com/file/d/${id}/view`,
       };
     }
   }
@@ -29,9 +31,11 @@ function parseVideoSource(rawInput: string): VideoSource | null {
     /(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/
   );
   if (ytMatch?.[1]) {
+    const id = ytMatch[1];
     return {
       kind: 'youtube',
-      embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`,
+      embedUrl: `https://www.youtube.com/embed/${id}`,
+      viewUrl: `https://www.youtube.com/watch?v=${id}`,
     };
   }
 
@@ -39,6 +43,7 @@ function parseVideoSource(rawInput: string): VideoSource | null {
     return {
       kind: 'direct',
       embedUrl: val,
+      viewUrl: val,
     };
   }
 
@@ -46,6 +51,7 @@ function parseVideoSource(rawInput: string): VideoSource | null {
     return {
       kind: 'drive',
       embedUrl: `https://drive.google.com/file/d/${val}/preview`,
+      viewUrl: `https://drive.google.com/file/d/${val}/view`,
     };
   }
 
@@ -58,15 +64,15 @@ export function DriveVideoSection() {
   return (
     <section
       id="video-pembelajaran"
-      className="max-w-7xl mx-auto px-4 lg:px-8 py-12 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 lg:px-8 py-10 sm:py-12 border-b border-outline-variant"
     >
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-col gap-5 sm:gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1.5">
             <h2 className="font-headline text-2xl lg:text-4xl font-bold text-on-surface text-balance">
               Video Pembelajaran
             </h2>
-            <p className="font-body text-base leading-relaxed text-on-surface-variant max-w-prose">
+            <p className="font-body text-sm sm:text-base leading-relaxed text-on-surface-variant max-w-prose">
               Simak penjelasan video mengenai Context-Sensitive Grammar dan cara kerja pita terbatas pada Linear
               Bounded Automata sebelum mencoba simulator di bawah.
             </p>
@@ -76,32 +82,51 @@ export function DriveVideoSection() {
           </span>
         </div>
 
-        <div className="w-full max-w-5xl mx-auto bg-surface-container border border-outline-variant rounded-md p-4 sm:p-6">
-          <div className="w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden relative flex items-center justify-center">
-            {videoSource ? (
-              videoSource.kind === 'direct' ? (
-                <video
-                  src={videoSource.embedUrl}
-                  controls
-                  preload="metadata"
-                  className="w-full h-full object-contain bg-black"
-                />
-              ) : (
-                <iframe
-                  src={videoSource.embedUrl}
-                  title="Video Pembelajaran Context-Sensitive Grammar & LBA"
-                  className="w-full h-full border-0"
-                  allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                />
-              )
-            ) : (
-              <div className="flex flex-col items-center justify-center text-center p-6 sm:p-10 gap-4 max-w-lg">
-                <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant text-primary">
-                  <Film className="w-8 h-8" aria-hidden="true" />
+        <div className="w-full max-w-5xl mx-auto bg-surface-container border border-outline-variant rounded-md p-2 sm:p-6 flex flex-col gap-3">
+          {videoSource ? (
+            <>
+              <div className="relative block w-full aspect-video min-h-[200px] bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+                {videoSource.kind === 'direct' ? (
+                  <video
+                    src={videoSource.embedUrl}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="absolute inset-0 w-full h-full object-contain bg-black"
+                  />
+                ) : (
+                  <iframe
+                    src={videoSource.embedUrl}
+                    title="Video Pembelajaran Context-Sensitive Grammar & LBA"
+                    className="absolute inset-0 w-full h-full border-0"
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-xs text-on-surface-variant">
+                <span>Jika pemutar terpotong di layar kecil, buka langsung di tab penuh:</span>
+                <a
+                  href={videoSource.viewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary rounded"
+                >
+                  <span>Buka Video di Layar Penuh</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </>
+          ) : (
+            <div className="w-full aspect-video min-h-[220px] bg-surface-container-lowest border border-outline-variant rounded flex items-center justify-center p-6 sm:p-10">
+              <div className="flex flex-col items-center justify-center text-center gap-4 max-w-lg">
+                <span className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-surface-container-high border border-outline-variant text-primary">
+                  <Film className="w-7 h-7 sm:w-8 sm:h-8" aria-hidden="true" />
                 </span>
                 <div className="flex flex-col gap-1.5">
-                  <h3 className="font-title text-xl font-bold text-on-surface">
+                  <h3 className="font-title text-lg sm:text-xl font-bold text-on-surface">
                     Pemutar Video Pembelajaran
                   </h3>
                   <p className="font-body text-sm leading-relaxed text-on-surface-variant">
@@ -117,8 +142,8 @@ export function DriveVideoSection() {
                   <span>Lanjut ke Simulator Interaktif</span>
                 </a>
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
