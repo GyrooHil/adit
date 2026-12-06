@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #F2CA50;
+  --color-on-primary: #3C2F00;
+  --color-primary-container: #D4AF37;
+  --color-on-primary-container: #241A00;
+  --color-secondary: #DAC58D;
+  --color-on-secondary: #3C2F05;
+  --color-secondary-container: #544519;
+  --color-on-secondary-container: #F7E1A6;
+  --color-tertiary: #BFCDFF;
+  --color-on-tertiary: #082B72;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+  --color-success: #9CD67D;
+  --color-on-success: #133800;
+  --color-background: #16130B;
+  --color-on-background: #EAE1D4;
+  --color-surface: #16130B;
+  --color-surface-container-lowest: #110E07;
+  --color-surface-container-low: #1F1B13;
+  --color-surface-container: #231F17;
+  --color-surface-container-high: #2D2A21;
+  --color-surface-container-highest: #38342B;
+  --color-on-surface: #EAE1D4;
+  --color-on-surface-variant: #D0C5AF;
+  --color-outline: #99907C;
+  --color-outline-variant: #4D4635;
+
+  --font-display: "STIX Two Text", Georgia, serif;
+  --font-headline: "STIX Two Text", Georgia, serif;
+  --font-title: "Lato", system-ui, sans-serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-label: "Lato", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

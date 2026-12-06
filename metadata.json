@@ -1,0 +1,6 @@
+{
+  "name": "Chomsky Lab — Context-Sensitive Grammar & LBA",
+  "description": "Modul interaktif Teori Bahasa dan Otomata untuk mempelajari Context-Sensitive Grammar (Tipe 1) dan Linear Bounded Automata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

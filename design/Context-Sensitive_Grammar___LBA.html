@@ -1,0 +1,1320 @@
+<!DOCTYPE html><html lang="id" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chomsky Lab — Context-Sensitive Grammar &amp; Linear Bounded Automata</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f0a03f1639a27750===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F2CA50',
+        'on-primary': '#3C2F00',
+        'primary-container': '#D4AF37',
+        'on-primary-container': '#241A00',
+        'secondary': '#DAC58D',
+        'on-secondary': '#3C2F05',
+        'secondary-container': '#544519',
+        'on-secondary-container': '#F7E1A6',
+        'tertiary': '#BFCDFF',
+        'on-tertiary': '#082B72',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#9CD67D',
+        'on-success': '#133800',
+        'background': '#16130B',
+        'on-background': '#EAE1D4',
+        'surface': '#16130B',
+        'surface-container-lowest': '#110E07',
+        'surface-container-low': '#1F1B13',
+        'surface-container': '#231F17',
+        'surface-container-high': '#2D2A21',
+        'surface-container-highest': '#38342B',
+        'on-surface': '#EAE1D4',
+        'on-surface-variant': '#D0C5AF',
+        'outline': '#99907C',
+        'outline-variant': '#4D4635',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"STIX Two Text"', 'sans-serif'],
+        'headline': ['"STIX Two Text"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=STIX+Two+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_tree</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary">Chomsky Lab</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tipe 1: CSG &amp; LBA</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigasi Materi" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#definisi" class="text-label-lg font-label text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Apa itu CSG?</span>
+          </a>
+          <a href="#perbandingan" class="text-label-lg font-label text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Perbandingan</span>
+          </a>
+          <a href="#simulator-produksi" class="text-label-lg font-label text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Aturan Produksi</span>
+          </a>
+          <a href="#lba-visualizer" class="text-label-lg font-label text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Mesin LBA</span>
+          </a>
+          <a href="#video-pembelajaran" class="text-label-lg font-label text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Video</span>
+          </a>
+          <a href="#kuis" class="text-label-lg font-label text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Kuis</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#simulator-produksi" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Buka Simulator</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="border-b border-outline-variant bg-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded bg-surface-container-high border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Teori Bahasa &amp; Otomata — Hierarki Chomsky Tipe 1</span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Memahami <span class="text-primary block">Context-Sensitive Grammar</span> &amp; Linear Bounded Automata
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Pelajari bagaimana tata bahasa formal peka-konteks mengganti simbol berdasarkan tetangganya, mengapa ia lebih kuat daripada Regular dan Context-Free Grammar, serta bagaimana pita terbatas LBA mengenalinya.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#definisi" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Mulai Belajar</span>
+              </a>
+              <a href="#lba-visualizer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-container-high text-secondary border border-outline-variant font-label hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">memory</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Coba Pita LBA</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Formal Card -->
+          <div class="lg:col-span-5">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary">Inti Aturan Produksi Tipe 1</h2>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-secondary-container text-on-secondary-container">Non-Contracting</span>
+              </header>
+
+              <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                <div data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary text-center">
+                  α A β → α γ β
+                </div>
+                <p data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary text-center">
+                  syarat: |αAβ| ≤ |αγβ| dan γ ≠ ε
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Contoh Bahasa Klasik</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">L = { aⁿbⁿcⁿ | n ≥ 1 }</span>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Otomata Pengenal</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">Linear Bounded Automata</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Apa itu Context-Sensitive Grammar? -->
+      <section id="definisi" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section border-b border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Apa itu Context-Sensitive Grammar?
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Context-Sensitive Grammar (CSG) adalah tata bahasa formal tingkat 1 dalam Hierarki Chomsky di mana penggantian sebuah simbol non-terminal bergantung pada simbol lain di sebelah kiri dan kanannya.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Gunakan pengalih di sebelah kanan untuk melihat penjelasan intuitif bagi pemula atau definisi matematis formal bagi mahasiswa ilmu komputer.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <!-- COMPONENT: tabs-with-icon -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+              <div role="tablist" aria-label="Mode Penjelasan CSG" class="inline-flex bg-surface-container-low p-gutter-xs rounded border border-outline-variant gap-gutter-xs mb-gutter-md">
+                <button role="tab" id="tab-intuisi" aria-selected="true" aria-controls="panel-intuisi" tabindex="0" onclick="switchModeTab(&#39;intuisi&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Intuisi Visual</span>
+                </button>
+                <button role="tab" id="tab-formal" aria-selected="false" aria-controls="panel-formal" tabindex="-1" onclick="switchModeTab(&#39;formal&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Notasi Formal</span>
+                </button>
+              </div>
+
+              <div role="tabpanel" id="panel-intuisi" aria-labelledby="tab-intuisi" tabindex="0" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Analogi Tetangga &amp; Aturan Tidak Menyusut</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  Bayangkan Anda sedang mengantre. Pada Context-Free Grammar, seseorang boleh berganti baju kapan saja tanpa peduli siapa yang berdiri di sebelahnya. Namun pada <strong class="text-primary">Context-Sensitive Grammar</strong>, simbol <span class="font-mono text-secondary">A</span> hanya boleh berubah menjadi <span class="font-mono text-secondary">γ</span> jika diapit oleh tetangga kiri <span class="font-mono text-secondary">α</span> dan tetangga kanan <span class="font-mono text-secondary">β</span>.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+                  <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary block mb-gutter-xs">Peka Konteks</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                      Simbol <span class="font-mono text-on-surface">CB</span> bisa bertukar menjadi <span class="font-mono text-on-surface">BC</span> hanya ketika <span class="font-mono text-on-surface">C</span> tepat berada di kiri <span class="font-mono text-on-surface">B</span>.
+                    </p>
+                  </div>
+                  <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary block mb-gutter-xs">Panjang Tidak Berkurang</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                      Setiap langkah derivasi menjaga panjang string tetap sama atau bertambah, sehingga proses pengecekan selalu bisa diselesaikan dalam memori terbatas.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="panel-formal" aria-labelledby="tab-formal" tabindex="0" hidden class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Definisi 4-Tuple Formal</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                  Sebuah Context-Sensitive Grammar didefinisikan sebagai 4-tuple <span class="font-mono text-primary">G = (Vₙ, Vₜ, P, S)</span> di mana:
+                </p>
+                <ul class="flex flex-col gap-gutter-xs text-body-md text-on-surface-variant">
+                  <li><span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">Vₙ</span> : Himpunan berhingga simbol non-terminal (variabel).</li>
+                  <li><span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">Vₜ</span> : Himpunan berhingga simbol terminal (alfabet output), <span class="font-mono">Vₙ ∩ Vₜ = ∅</span>.</li>
+                  <li><span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">S ∈ Vₙ</span> : Simbol awal (start symbol).</li>
+                  <li><span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">P</span> : Himpunan aturan produksi berbentuk <span class="font-mono text-primary">αAβ → αγβ</span> dengan <span class="font-mono">A ∈ Vₙ</span>, <span class="font-mono">α, β ∈ (Vₙ ∪ Vₜ)*</span>, dan <span class="font-mono">γ ∈ (Vₙ ∪ Vₜ)⁺</span>.</li>
+                </ul>
+                <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary block mb-gutter-xs">Syarat Monotonik (Non-Contracting)</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">
+                    ∀(u → v) ∈ P : |u| ≤ |v|, kecuali S → ε (jika S tidak muncul di sisi kanan aturan mana pun).
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Perbandingan dengan Regular Grammar & Context-Free Grammar -->
+      <section id="perbandingan" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Perbedaan dengan Regular &amp; Context-Free Grammar
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Setiap tingkatan dalam Hierarki Chomsky memiliki batasan bentuk aturan produksi yang menentukan seberapa kompleks pola bahasa yang mampu dikenalinya.
+          </p>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="w-full overflow-x-auto mb-gutter-xl">
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full border border-outline-variant rounded-md overflow-hidden bg-surface-container">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-high border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-primary">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Tingkatan Chomsky</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-primary">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Bentuk Aturan Produksi</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-primary">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Contoh Bahasa</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-primary">
+                    <span data-design-text-token="label-sm" class="text-label-sm">Memori &amp; Mesin Pengenal</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md text-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md font-bold">Tipe 3 — Regular Grammar</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-secondary font-mono">
+                    <span data-design-text-token="mono-md" class="text-mono-md">A → aB atau A → a</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface font-mono">
+                    <span data-design-text-token="mono-md" class="text-mono-md">L = { aⁿbᵐ | n, m ≥ 1 }</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">
+                    <span data-design-text-token="body-md" class="text-body-md">Tanpa memori eksternal (Finite Automata)</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md text-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md font-bold">Tipe 2 — Context-Free Grammar</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-secondary font-mono">
+                    <span data-design-text-token="mono-md" class="text-mono-md">A → γ (1 non-terminal tunggal)</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface font-mono">
+                    <span data-design-text-token="mono-md" class="text-mono-md">L = { aⁿbⁿ | n ≥ 1 }</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface-variant">
+                    <span data-design-text-token="body-md" class="text-body-md">1 Stack LIFO (Pushdown Automata)</span>
+                  </td>
+                </tr>
+                <tr class="bg-surface-container-high/60 hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-md text-primary">
+                    <span data-design-text-token="body-md" class="text-body-md font-bold">Tipe 1 — Context-Sensitive Grammar</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-primary font-mono">
+                    <span data-design-text-token="mono-md" class="text-mono-md">αAβ → αγβ (|αAβ| ≤ |αγβ|)</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-primary font-mono">
+                    <span data-design-text-token="mono-md" class="text-mono-md">L = { aⁿbⁿcⁿ | n ≥ 1 }</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-on-surface">
+                    <span data-design-text-token="body-md" class="text-body-md">Pita terbatas sepanjang input (LBA)</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive Hierarchy Explorer Tabs -->
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Detail Perbandingan Hierarki Chomsky" class="flex flex-wrap border-b border-outline-variant gap-gutter-sm">
+            <button role="tab" id="tab-csg" aria-selected="true" aria-controls="panel-csg" tabindex="0" onclick="switchHierarchyTab(&#39;csg&#39;)" class="px-gutter-lg py-gutter-sm border-b-2 border-primary text-primary font-label transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Mengapa Butuh CSG? (Tipe 1)</span>
+            </button>
+            <button role="tab" id="tab-cfg" aria-selected="false" aria-controls="panel-cfg" tabindex="-1" onclick="switchHierarchyTab(&#39;cfg&#39;)" class="px-gutter-lg py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Batas Context-Free (Tipe 2)</span>
+            </button>
+            <button role="tab" id="tab-rg" aria-selected="false" aria-controls="panel-rg" tabindex="-1" onclick="switchHierarchyTab(&#39;rg&#39;)" class="px-gutter-lg py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Batas Regular (Tipe 3)</span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="panel-csg" aria-labelledby="tab-csg" tabindex="0" class="p-gutter-lg bg-surface-container border border-t-0 border-outline-variant rounded-b grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Menjaga Sinkronisasi Tiga Kelompok Simbol</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Bahasa <span class="font-mono text-secondary">L = { aⁿbⁿcⁿ | n ≥ 1 }</span> mewajibkan jumlah <span class="font-mono">a</span>, <span class="font-mono">b</span>, dan <span class="font-mono">c</span> sama persis. Karena aturan CSG boleh memiliki lebih dari satu simbol di sisi kiri (<span class="font-mono text-primary">CB → BC</span>), simbol pembantu dapat &#34;berjalan&#34; melintasi simbol lain untuk menyusun urutan yang benar.
+              </p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Contoh Ketergantungan Konteks</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">a S B C → a a B C B C → a a B B C C</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pertukaran CB → BC hanya terjadi saat C dan B bersebelahan.</span>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-cfg" aria-labelledby="tab-cfg" tabindex="0" hidden class="p-gutter-lg bg-surface-container border border-t-0 border-outline-variant rounded-b grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Satu Stack Tidak Cukup untuk Tiga Hitungan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Context-Free Grammar hanya mengizinkan satu non-terminal tunggal di sisi kiri (<span class="font-mono text-secondary">A → γ</span>). Mesin pengenalnya (PDA) hanya punya satu stack: ia bisa mencocokkan <span class="font-mono">aⁿ</span> dengan <span class="font-mono">bⁿ</span>, tetapi setelah stack kosong, ia lupa berapa jumlah <span class="font-mono">a</span> untuk dicocokkan dengan <span class="font-mono">cⁿ</span>.
+              </p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Kemampuan Maksimal CFG</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">S → aSb | ab  (Menghasilkan aⁿbⁿ)</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Cocok untuk kurung berpasangan dan sintaks bahasa pemrograman, tetapi gagal pada aⁿbⁿcⁿ.</span>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-rg" aria-labelledby="tab-rg" tabindex="0" hidden class="p-gutter-lg bg-surface-container border border-t-0 border-outline-variant rounded-b grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-center">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Tanpa Memori untuk Menghitung</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Regular Grammar membatasi aturan pada bentuk linear kanan (<span class="font-mono text-secondary">A → aB</span>) atau kiri. Karena tidak memiliki memori tambahan selain jumlah state yang berhingga, Finite Automata bahkan tidak mampu mengenali <span class="font-mono">aⁿbⁿ</span> jika <span class="font-mono">n</span> tidak dibatasi.
+              </p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Kemampuan Maksimal Regular</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface">S → aS | bA,  A → bA | ε</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ideal untuk tokenisasi leksikal dan ekspresi reguler (RegEx).</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Simulator Aturan Produksi & Derivasi -->
+      <section id="simulator-produksi" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Bagaimana Aturan Produksi Bekerja
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Amati bagaimana aturan produksi CSG menurunkan string <span class="font-mono text-primary">aⁿbⁿcⁿ</span> langkah demi langkah. Perhatikan aturan <span class="font-mono text-secondary">CB → BC</span> yang hanya aktif saat konteksnya tepat.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left: Grammar Rules Reference -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Daftar Aturan Produksi (P)</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">L = { aⁿbⁿcⁿ }</span>
+              </header>
+
+              <ul id="rule-list" class="flex flex-col gap-gutter-xs font-mono text-mono-md">
+                <li data-rule="R1" class="px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between">
+                  <span data-design-text-token="mono-md">1. S → aSBC</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Rekursi panjang</span>
+                </li>
+                <li data-rule="R2" class="px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between">
+                  <span data-design-text-token="mono-md">2. S → aBC</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Basis n = 1</span>
+                </li>
+                <li data-rule="R3" class="px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between">
+                  <span data-design-text-token="mono-md" class="text-primary">3. CB → BC</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Peka Konteks!</span>
+                </li>
+                <li data-rule="R4" class="px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between">
+                  <span data-design-text-token="mono-md">4. aB → ab</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Konteks kiri &#39;a&#39;</span>
+                </li>
+                <li data-rule="R5" class="px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between">
+                  <span data-design-text-token="mono-md">5. bB → bb</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Konteks kiri &#39;b&#39;</span>
+                </li>
+                <li data-rule="R6" class="px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between">
+                  <span data-design-text-token="mono-md">6. bC → bc</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Konteks kiri &#39;b&#39;</span>
+                </li>
+                <li data-rule="R7" class="px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between">
+                  <span data-design-text-token="mono-md">7. cC → cc</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Konteks kiri &#39;c&#39;</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Right: Interactive Derivation Workbench -->
+          <div class="lg:col-span-7">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Simulator Derivasi String</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pilih target panjang n lalu jalankan tiap langkah substitusi.</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs" role="group" aria-label="Pilih target n">
+                  <button type="button" onclick="setDerivationTarget(1)" id="btn-n-1" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-high text-on-surface font-mono text-mono-md hover:border-primary transition-colors duration-state-change">n=1 (abc)</button>
+                  <button type="button" onclick="setDerivationTarget(2)" id="btn-n-2" class="px-gutter-sm py-gutter-xs rounded border border-primary bg-primary text-on-primary font-mono text-mono-md transition-colors duration-state-change">n=2 (aabbcc)</button>
+                  <button type="button" onclick="setDerivationTarget(3)" id="btn-n-3" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-high text-on-surface font-mono text-mono-md hover:border-primary transition-colors duration-state-change">n=3 (aaabbbccc)</button>
+                </div>
+              </header>
+
+              <!-- Active Sentential Form Display -->
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Bentuk Sentensial Saat Ini</span>
+                  <span id="deriv-step-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Langkah 0 / 8</span>
+                </div>
+
+                <div id="deriv-display" class="min-h-16 flex flex-wrap items-center justify-center gap-gutter-xs py-gutter-sm font-mono text-mono-lg">
+                  <!-- Populated by JS -->
+                </div>
+
+                <div class="border-t border-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Penjelasan Langkah</span>
+                  <p id="deriv-explanation" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                    Mulai dari simbol awal S.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Derivation History Trace -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Jejak Derivasi</span>
+                <div id="deriv-history" class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm font-mono text-mono-md text-on-surface-variant max-h-36 overflow-y-auto flex flex-wrap gap-gutter-xs items-center">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" onclick="prevDerivStep()" id="deriv-prev-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-secondary border border-outline-variant font-label hover:bg-surface-container-highest disabled:text-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_previous</span>
+                    <span data-design-text-token="label-lg" class="text-label-lg">Mundur</span>
+                  </button>
+                  <button type="button" onclick="nextDerivStep()" id="deriv-next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label hover:bg-primary-container disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg" class="text-label-lg">Jalankan Langkah</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+                  </button>
+                </div>
+
+                <button type="button" onclick="resetDeriv()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label hover:text-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Reset</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Pengenalan Linear Bounded Automata (LBA) -->
+      <section id="lba-visualizer" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section border-b border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl mb-gutter-xl items-start">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Pengenalan Linear Bounded Automata (LBA)
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Linear Bounded Automata adalah Mesin Turing non-deterministik yang pitanya dibatasi tepat sepanjang string input oleh penanda batas kiri (<span class="font-mono text-primary">#</span>) dan batas kanan (<span class="font-mono text-primary">$</span>).
+            </p>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Mengapa &#34;Linear Bounded&#34;?</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Head baca/tulis tidak boleh melewati <span class="font-mono text-on-surface">#</span> dan <span class="font-mono text-on-surface">$</span>. Ruang memori tumbuh secara linear <span class="font-mono text-secondary">O(n)</span> terhadap panjang input.
+              </p>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Ekuivalen dengan CSG</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Setiap bahasa yang dibangkitkan oleh Context-Sensitive Grammar tepat dikenali oleh sebuah LBA, dan sebaliknya.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive LBA Tape Workbench -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Visualisasi Pita LBA — Penguji Bahasa aⁿbⁿcⁿ</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                LBA mencoret satu pasangan <span class="font-mono">a → X</span>, <span class="font-mono">b → Y</span>, dan <span class="font-mono">c → Z</span> secara berulang di dalam batas pita <span class="font-mono"># ... $</span>.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Pilih input uji LBA">
+              <button type="button" onclick="loadLBAInput(&#39;aabbcc&#39;)" id="lba-preset-aabbcc" class="px-gutter-sm py-gutter-xs rounded border border-primary bg-primary text-on-primary font-mono text-mono-md transition-colors duration-state-change">aabbcc (Valid)</button>
+              <button type="button" onclick="loadLBAInput(&#39;abc&#39;)" id="lba-preset-abc" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-high text-on-surface font-mono text-mono-md hover:border-primary transition-colors duration-state-change">abc (Valid)</button>
+              <button type="button" onclick="loadLBAInput(&#39;aabbc&#39;)" id="lba-preset-aabbc" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-high text-on-surface font-mono text-mono-md hover:border-primary transition-colors duration-state-change">aabbc (Tolak)</button>
+              <button type="button" onclick="loadLBAInput(&#39;abcc&#39;)" id="lba-preset-abcc" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-high text-on-surface font-mono text-mono-md hover:border-primary transition-colors duration-state-change">abcc (Tolak)</button>
+            </div>
+          </header>
+
+          <!-- State & Status Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">State Mesin</span>
+              <span id="lba-state-badge" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary">q0</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Langkah Eksekusi</span>
+              <span id="lba-step-count" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">0</span>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status</span>
+              <span id="lba-status-badge" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">Siap Dijalankan</span>
+            </div>
+          </div>
+
+          <!-- Tape Cells Display -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg overflow-x-auto">
+            <div id="lba-tape-container" class="flex items-end justify-center gap-gutter-xs min-w-max py-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">info</span>
+            <p id="lba-narration" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Head berada di sel pertama setelah batas kiri #. Klik &#34;Langkah Berikutnya&#34; atau &#34;Putar Otomatis&#34; untuk melihat transisi LBA.
+            </p>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="stepLBA()" id="lba-step-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label hover:bg-primary-container disabled:bg-surface-container-low disabled:text-on-surface-variant disabled:cursor-not-allowed transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Langkah Berikutnya</span>
+              </button>
+              <button type="button" onclick="toggleAutoLBA()" id="lba-auto-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-secondary border border-outline-variant font-label hover:bg-surface-container-highest transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span id="lba-auto-label" data-design-text-token="label-lg" class="text-label-lg">Putar Otomatis</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="resetLBA()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface-variant border border-outline-variant font-label hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">Reset Pita</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Section 5: Video Pembelajaran (Google Drive) -->
+      <section id="video-pembelajaran" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Video Pembelajaran dari Google Drive
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Tempelkan tautan berbagi Google Drive Anda untuk memutar video materi langsung di halaman ini. Pastikan akses file diatur ke <span class="text-primary">Siapa saja yang memiliki link</span>.
+          </p>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md max-w-4xl">
+          <form onsubmit="handleAddDriveVideo(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-end">
+            <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+              <label for="gdrive-url-input" class="font-label text-label-sm text-on-surface-variant">
+                <span data-design-text-token="label-sm">Tautan Video Google Drive</span>
+              </label>
+              <input id="gdrive-url-input" type="text" required placeholder="https://drive.google.com/file/d/.../view?usp=sharing" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Muat Video</span>
+              </button>
+            </div>
+          </form>
+
+          <p id="gdrive-feedback" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hidden"></p>
+
+          <!-- 16:9 Video Frame -->
+          <div class="w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden relative flex items-center justify-center">
+            <div id="gdrive-empty-state" class="flex flex-col items-center justify-center text-center p-gutter-lg gap-gutter-sm max-w-md">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant text-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">video_library</span>
+              </span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pemutar Video Siap Digunakan</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Tempelkan link Google Drive di kolom atas lalu klik Muat Video untuk memutar materi pembelajaran Anda.
+              </p>
+            </div>
+            <iframe id="gdrive-iframe" title="Pemutar Video Google Drive" class="w-full h-full border-0 hidden" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          </div>
+
+          <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Status Video:</span>
+              <span id="gdrive-active-title" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Belum ada video dimuat</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <a id="gdrive-external-link" href="#video-pembelajaran" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary hover:underline">
+                <span data-design-text-token="label-sm">Buka di Google Drive</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </a>
+              <button id="gdrive-clear-btn" type="button" onclick="clearDriveVideo()" class="hidden inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant hover:text-error transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                <span data-design-text-token="label-sm">Hapus Video</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Section 6: Kuis Latihan Interaktif -->
+      <section id="kuis" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              Kuis Pemahaman CSG &amp; LBA
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+              Uji pemahaman Anda mengenai aturan produksi peka-konteks dan batasan pita LBA.
+            </p>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Skor Saat Ini</span>
+            <span id="quiz-score" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">0 / 4</span>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest py-gutter-lg">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Chomsky Lab — Modul Interaktif Context-Sensitive Grammar &amp; Linear Bounded Automata
+        </span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">
+          Hierarki Chomsky Tipe 1
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. Mode Penjelasan & Hierarchy Tabs
+    // ==========================================
+    function switchModeTab(mode) {
+      const tabs = ['intuisi', 'formal'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const active = t === mode;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+          btn.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label transition-colors duration-state-change';
+          panel.removeAttribute('hidden');
+        } else {
+          btn.className = 'inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:text-on-surface font-label transition-colors duration-state-change';
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function switchHierarchyTab(level) {
+      const levels = ['csg', 'cfg', 'rg'];
+      levels.forEach((l) => {
+        const btn = document.getElementById('tab-' + l);
+        const panel = document.getElementById('panel-' + l);
+        const active = l === level;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+          btn.className = 'px-gutter-lg py-gutter-sm border-b-2 border-primary text-primary font-label transition-colors duration-state-change';
+          panel.removeAttribute('hidden');
+        } else {
+          btn.className = 'px-gutter-lg py-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label transition-colors duration-state-change';
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    // ==========================================
+    // 2. Derivation Simulator (L = {a^n b^n c^n})
+    // ==========================================
+    const DERIVATION_SCENARIOS = {
+      1: [
+        { str: 'S', hlStart: 0, hlEnd: 1, rule: null, note: 'Mulai dari simbol awal S.' },
+        { str: 'aBC', hlStart: 0, hlEnd: 3, rule: 'R2', note: 'Terapkan S → aBC untuk menghasilkan pasangan dasar n = 1.' },
+        { str: 'abC', hlStart: 1, hlEnd: 2, rule: 'R4', note: 'Karena B berada tepat di kanan terminal a (aB → ab), ubah B menjadi b.' },
+        { str: 'abc', hlStart: 2, hlEnd: 3, rule: 'R6', note: 'Karena C berada tepat di kanan terminal b (bC → bc), ubah C menjadi c. Derivasi selesai!' }
+      ],
+      2: [
+        { str: 'S', hlStart: 0, hlEnd: 1, rule: null, note: 'Mulai dari simbol awal S.' },
+        { str: 'aSBC', hlStart: 0, hlEnd: 4, rule: 'R1', note: 'Terapkan S → aSBC untuk menambah satu kelompok a, B, C.' },
+        { str: 'aaBCBC', hlStart: 1, hlEnd: 4, rule: 'R2', note: 'Terapkan S → aBC untuk mengganti S bagian dalam.' },
+        { str: 'aaBBCC', hlStart: 3, hlEnd: 5, rule: 'R3', note: 'Aturan peka-konteks CB → BC menukar C dan B yang bersebelahan agar semua B berkumpul di tengah.' },
+        { str: 'aabBCC', hlStart: 2, hlEnd: 3, rule: 'R4', note: 'Konteks kiri a mengaktifkan aB → ab pada B pertama.' },
+        { str: 'aabbCC', hlStart: 3, hlEnd: 4, rule: 'R5', note: 'Konteks kiri b mengaktifkan bB → bb pada B kedua.' },
+        { str: 'aabbcC', hlStart: 4, hlEnd: 5, rule: 'R6', note: 'Konteks kiri b mengaktifkan bC → bc pada C pertama.' },
+        { str: 'aabbcc', hlStart: 5, hlEnd: 6, rule: 'R7', note: 'Konteks kiri c mengaktifkan cC → cc pada C kedua. String aabbcc tercapai!' }
+      ],
+      3: [
+        { str: 'S', hlStart: 0, hlEnd: 1, rule: null, note: 'Mulai dari simbol awal S.' },
+        { str: 'aSBC', hlStart: 0, hlEnd: 4, rule: 'R1', note: 'Terapkan S → aSBC (lapis pertama).' },
+        { str: 'aaSBCBC', hlStart: 1, hlEnd: 5, rule: 'R1', note: 'Terapkan S → aSBC lagi (lapis kedua).' },
+        { str: 'aaaBCBCBC', hlStart: 2, hlEnd: 5, rule: 'R2', note: 'Terapkan S → aBC untuk menutup rekursi.' },
+        { str: 'aaaBBCBCC', hlStart: 4, hlEnd: 6, rule: 'R3', note: 'Terapkan CB → BC untuk menggeser B ke kiri.' },
+        { str: 'aaaBBBCCC', hlStart: 5, hlEnd: 8, rule: 'R3', note: 'Terapkan CB → BC berulang hingga semua B berada sebelum C.' },
+        { str: 'aaabBBCCC', hlStart: 3, hlEnd: 4, rule: 'R4', note: 'Terapkan aB → ab.' },
+        { str: 'aaabbbCCC', hlStart: 4, hlEnd: 6, rule: 'R5', note: 'Terapkan bB → bb berturut-turut hingga seluruh B menjadi b.' },
+        { str: 'aaabbbcCC', hlStart: 6, hlEnd: 7, rule: 'R6', note: 'Terapkan bC → bc.' },
+        { str: 'aaabbbccc', hlStart: 7, hlEnd: 9, rule: 'R7', note: 'Terapkan cC → cc berturut-turut. String aaabbbccc selesai!' }
+      ]
+    };
+
+    let currentTargetN = 2;
+    let currentDerivStep = 0;
+
+    function setDerivationTarget(n) {
+      currentTargetN = n;
+      currentDerivStep = 0;
+      [1, 2, 3].forEach((val) => {
+        const btn = document.getElementById('btn-n-' + val);
+        if (val === n) {
+          btn.className = 'px-gutter-sm py-gutter-xs rounded border border-primary bg-primary text-on-primary font-mono text-mono-md transition-colors duration-state-change';
+        } else {
+          btn.className = 'px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-high text-on-surface font-mono text-mono-md hover:border-primary transition-colors duration-state-change';
+        }
+      });
+      renderDerivation();
+    }
+
+    function nextDerivStep() {
+      const steps = DERIVATION_SCENARIOS[currentTargetN];
+      if (currentDerivStep < steps.length - 1) {
+        currentDerivStep++;
+        renderDerivation();
+      }
+    }
+
+    function prevDerivStep() {
+      if (currentDerivStep > 0) {
+        currentDerivStep--;
+        renderDerivation();
+      }
+    }
+
+    function resetDeriv() {
+      currentDerivStep = 0;
+      renderDerivation();
+    }
+
+    function renderDerivation() {
+      const steps = DERIVATION_SCENARIOS[currentTargetN];
+      const step = steps[currentDerivStep];
+
+      document.getElementById('deriv-step-badge').textContent = `Langkah ${currentDerivStep} / ${steps.length - 1}`;
+      document.getElementById('deriv-explanation').textContent = step.note;
+
+      // Render characters with active highlight
+      const display = document.getElementById('deriv-display');
+      display.innerHTML = '';
+      for (let i = 0; i < step.str.length; i++) {
+        const ch = step.str[i];
+        const span = document.createElement('span');
+        const isHighlighted = i >= step.hlStart && i < step.hlEnd;
+        const isUpper = ch >= 'A' && ch <= 'Z';
+        span.textContent = ch;
+        span.className = isHighlighted
+          ? 'inline-flex items-center justify-center w-9 h-10 rounded bg-primary text-on-primary font-bold'
+          : isUpper
+            ? 'inline-flex items-center justify-center w-9 h-10 rounded bg-surface-container-high border border-outline-variant text-secondary'
+            : 'inline-flex items-center justify-center w-9 h-10 rounded bg-surface-container-low border border-outline-variant text-on-surface';
+        display.appendChild(span);
+      }
+
+      // Highlight active rule in left list
+      document.querySelectorAll('#rule-list li').forEach((li) => {
+        if (li.getAttribute('data-rule') === step.rule) {
+          li.className = 'px-gutter-sm py-gutter-xs rounded border border-primary bg-surface-container-high text-primary flex items-center justify-between';
+        } else {
+          li.className = 'px-gutter-sm py-gutter-xs rounded border border-transparent flex items-center justify-between';
+        }
+      });
+
+      // Render history trace
+      const hist = document.getElementById('deriv-history');
+      hist.innerHTML = steps.slice(0, currentDerivStep + 1).map((s, idx) => {
+        const cls = idx === currentDerivStep ? 'text-primary font-bold' : 'text-on-surface-variant';
+        return `<span class="${cls}">${s.str}</span>`;
+      }).join(' <span class="text-outline">⇒</span> ');
+
+      document.getElementById('deriv-prev-btn').disabled = currentDerivStep === 0;
+      document.getElementById('deriv-next-btn').disabled = currentDerivStep === steps.length - 1;
+    }
+
+    // ==========================================
+    // 3. Linear Bounded Automata (LBA) Simulator
+    // ==========================================
+    let lbaTape = [];
+    let lbaHead = 1;
+    let lbaState = 'q0';
+    let lbaSteps = 0;
+    let lbaStatus = 'Siap Dijalankan';
+    let lbaCurrentPreset = 'aabbcc';
+    let lbaTimer = null;
+
+    function loadLBAInput(inputStr) {
+      stopAutoLBA();
+      lbaCurrentPreset = inputStr;
+      lbaTape = ['#', ...inputStr.split(''), '$'];
+      lbaHead = 1;
+      lbaState = 'q0';
+      lbaSteps = 0;
+      lbaStatus = 'Siap Dijalankan';
+
+      ['aabbcc', 'abc', 'aabbc', 'abcc'].forEach((preset) => {
+        const btn = document.getElementById('lba-preset-' + preset);
+        if (preset === inputStr) {
+          btn.className = 'px-gutter-sm py-gutter-xs rounded border border-primary bg-primary text-on-primary font-mono text-mono-md transition-colors duration-state-change';
+        } else {
+          btn.className = 'px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-high text-on-surface font-mono text-mono-md hover:border-primary transition-colors duration-state-change';
+        }
+      });
+
+      document.getElementById('lba-narration').textContent = `Pita dimuat dengan input "${inputStr}" di antara batas # dan $. Klik "Langkah Berikutnya" untuk memulai.`;
+      renderLBA();
+    }
+
+    function resetLBA() {
+      loadLBAInput(lbaCurrentPreset);
+    }
+
+    function stepLBA() {
+      if (lbaState === 'q_accept' || lbaState === 'q_reject') {
+        stopAutoLBA();
+        return;
+      }
+
+      const sym = lbaTape[lbaHead];
+      lbaSteps++;
+      let msg = '';
+
+      if (lbaState === 'q0') {
+        if (sym === 'a') {
+          lbaTape[lbaHead] = 'X';
+          lbaHead++;
+          lbaState = 'q1';
+          msg = 'State q0: Membaca "a", menulis "X", head bergerak ke kanan mencari "b".';
+        } else if (sym === 'Y') {
+          lbaHead++;
+          lbaState = 'q4';
+          msg = 'State q0: Semua "a" sudah ditandai. Memeriksa sisa "Y" dan "Z" hingga batas $.';
+        } else if (sym === '$') {
+          lbaState = 'q_accept';
+          lbaStatus = 'DITERIMA';
+          msg = 'State q_accept: Pita mencapai batas kanan $ tanpa simbol tersisa. String DITERIMA!';
+        } else {
+          lbaState = 'q_reject';
+          lbaStatus = 'DITOLAK';
+          msg = `State q_reject: Menemukan "${sym}" yang tidak terduga di q0. String DITOLAK.`;
+        }
+      } else if (lbaState === 'q1') {
+        if (sym === 'a' || sym === 'Y') {
+          lbaHead++;
+          msg = `State q1: Melewati "${sym}" ke kanan sambil mencari "b".`;
+        } else if (sym === 'b') {
+          lbaTape[lbaHead] = 'Y';
+          lbaHead++;
+          lbaState = 'q2';
+          msg = 'State q1: Menemukan "b", menulis "Y", head bergerak ke kanan mencari "c".';
+        } else {
+          lbaState = 'q_reject';
+          lbaStatus = 'DITOLAK';
+          msg = `State q_reject: Tidak menemukan pasangan "b" (bertemu "${sym}"). String DITOLAK.`;
+        }
+      } else if (lbaState === 'q2') {
+        if (sym === 'b' || sym === 'Z') {
+          lbaHead++;
+          msg = `State q2: Melewati "${sym}" ke kanan sambil mencari "c".`;
+        } else if (sym === 'c') {
+          lbaTape[lbaHead] = 'Z';
+          lbaHead--;
+          lbaState = 'q3';
+          msg = 'State q2: Menemukan "c", menulis "Z", head kembali ke kiri mencari "X".';
+        } else {
+          lbaState = 'q_reject';
+          lbaStatus = 'DITOLAK';
+          msg = `State q_reject: Tidak menemukan pasangan "c" (bertemu "${sym}"). String DITOLAK.`;
+        }
+      } else if (lbaState === 'q3') {
+        if (sym === 'a' || sym === 'b' || sym === 'Y' || sym === 'Z') {
+          lbaHead--;
+          msg = `State q3: Mundur melewati "${sym}" menuju "X" terakhir.`;
+        } else if (sym === 'X') {
+          lbaHead++;
+          lbaState = 'q0';
+          msg = 'State q3: Menemukan "X", kembali ke state q0 di sel kanannya untuk siklus berikutnya.';
+        } else {
+          lbaState = 'q_reject';
+          lbaStatus = 'DITOLAK';
+          msg = `State q_reject: Gagal menemukan "X" saat mundur. String DITOLAK.`;
+        }
+      } else if (lbaState === 'q4') {
+        if (sym === 'Y' || sym === 'Z') {
+          lbaHead++;
+          msg = `State q4: Memastikan "${sym}" sudah terpasang dengan benar menuju batas $.`;
+        } else if (sym === '$') {
+          lbaState = 'q_accept';
+          lbaStatus = 'DITERIMA';
+          msg = 'State q_accept: Mencapai batas kanan $ dan seluruh a, b, c seimbang. String DITERIMA!';
+        } else {
+          lbaState = 'q_reject';
+          lbaStatus = 'DITOLAK';
+          msg = `State q_reject: Ditemukan sisa "${sym}" yang tidak berpasangan. String DITOLAK.`;
+        }
+      }
+
+      if (lbaState !== 'q_accept' && lbaState !== 'q_reject') {
+        lbaStatus = 'Berjalan';
+      } else {
+        stopAutoLBA();
+      }
+
+      document.getElementById('lba-narration').textContent = msg;
+      renderLBA();
+    }
+
+    function toggleAutoLBA() {
+      if (lbaTimer) {
+        stopAutoLBA();
+      } else {
+        if (lbaState === 'q_accept' || lbaState === 'q_reject') {
+          resetLBA();
+        }
+        document.getElementById('lba-auto-label').textContent = 'Jeda';
+        lbaTimer = setInterval(stepLBA, 550);
+      }
+    }
+
+    function stopAutoLBA() {
+      if (lbaTimer) {
+        clearInterval(lbaTimer);
+        lbaTimer = null;
+      }
+      document.getElementById('lba-auto-label').textContent = 'Putar Otomatis';
+    }
+
+    function renderLBA() {
+      document.getElementById('lba-state-badge').textContent = lbaState;
+      document.getElementById('lba-step-count').textContent = String(lbaSteps);
+
+      const statusEl = document.getElementById('lba-status-badge');
+      statusEl.textContent = lbaStatus;
+      if (lbaState === 'q_accept') {
+        statusEl.className = 'font-label text-label-lg text-success';
+      } else if (lbaState === 'q_reject') {
+        statusEl.className = 'font-label text-label-lg text-error';
+      } else {
+        statusEl.className = 'font-label text-label-lg text-secondary';
+      }
+
+      const container = document.getElementById('lba-tape-container');
+      container.innerHTML = '';
+
+      lbaTape.forEach((cell, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex flex-col items-center gap-gutter-xs';
+
+        // Head pointer above active cell
+        const pointer = document.createElement('div');
+        pointer.className = 'h-7 flex items-center justify-center';
+        if (idx === lbaHead) {
+          pointer.innerHTML = '<span class="material-symbols-outlined text-title-lg text-primary" aria-label="Head aktif">arrow_downward</span>';
+        }
+        wrapper.appendChild(pointer);
+
+        // Cell box
+        const box = document.createElement('div');
+        const isBoundary = cell === '#' || cell === '$';
+        const isActive = idx === lbaHead;
+        box.textContent = cell;
+        if (isActive) {
+          box.className = 'w-12 h-12 rounded flex items-center justify-center font-mono text-mono-lg bg-primary text-on-primary border-2 border-primary font-bold';
+        } else if (isBoundary) {
+          box.className = 'w-12 h-12 rounded flex items-center justify-center font-mono text-mono-lg bg-secondary-container text-on-secondary-container border border-outline-variant';
+        } else {
+          box.className = 'w-12 h-12 rounded flex items-center justify-center font-mono text-mono-lg bg-surface-container-high text-on-surface border border-outline-variant';
+        }
+        wrapper.appendChild(box);
+
+        // Index label
+        const idxLabel = document.createElement('span');
+        idxLabel.className = 'font-mono text-label-sm text-on-surface-variant tabular-nums';
+        idxLabel.textContent = isBoundary ? (cell === '#' ? 'L-End' : 'R-End') : String(idx);
+        wrapper.appendChild(idxLabel);
+
+        container.appendChild(wrapper);
+      });
+
+      document.getElementById('lba-step-btn').disabled = (lbaState === 'q_accept' || lbaState === 'q_reject');
+    }
+
+    // ==========================================
+    // 4. Interactive Quiz
+    // ==========================================
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Apa syarat utama panjang sisi kiri (u) dan sisi kanan (v) pada aturan produksi Context-Sensitive Grammar?',
+        options: [
+          '|u| ≤ |v| (panjang tidak boleh menyusut)',
+          '|u| = 1 dan selalu berupa terminal',
+          '|u| > |v| agar string cepat selesai',
+          'Tidak ada batasan panjang sama sekali'
+        ],
+        correct: 0,
+        explain: 'CSG bersifat non-contracting (|αAβ| ≤ |αγβ|), sehingga panjang string tidak pernah menyusut selama derivasi.'
+      },
+      {
+        q: 'Mengapa Context-Free Grammar (CFG) tidak dapat mengenali bahasa L = { aⁿbⁿcⁿ | n ≥ 1 }?',
+        options: [
+          'CFG tidak memiliki simbol awal S',
+          'PDA hanya punya 1 stack sehingga tidak bisa mencocokkan 3 kelompok sekaligus',
+          'CFG hanya menerima string berpanjang ganjil',
+          'CFG tidak mendukung huruf terminal c'
+        ],
+        correct: 1,
+        explain: 'Satu stack hanya bisa membandingkan dua kelompok (aⁿ dan bⁿ), lalu kehilangan hitungan saat bertemu cⁿ.'
+      },
+      {
+        q: 'Manakah aturan produksi berikut yang menunjukkan sifat peka-konteks (context-sensitive)?',
+        options: [
+          'S → aB',
+          'A → aAb',
+          'CB → BC',
+          'B → ε'
+        ],
+        correct: 2,
+        explain: 'Aturan CB → BC mengganti simbol hanya ketika C dan B berada dalam konteks berdampingan, dengan panjang 2 ≤ 2.'
+      },
+      {
+        q: 'Apa yang membedakan Linear Bounded Automata (LBA) dari Mesin Turing standar?',
+        options: [
+          'LBA tidak memiliki head baca/tulis',
+          'LBA hanya bisa membaca dari kiri ke kanan tanpa mundur',
+          'Pita LBA dibatasi sepanjang input oleh penanda batas # dan $',
+          'LBA hanya menerima bahasa Regular'
+        ],
+        correct: 2,
+        explain: 'LBA adalah Mesin Turing yang pitanya dibatasi secara linear sesuai panjang input dengan end-marker kiri (#) dan kanan ($).'
+      }
+    ];
+
+    const quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+    function selectQuizOption(qIdx, optIdx) {
+      quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      let score = 0;
+
+      QUIZ_QUESTIONS.forEach((item, qIdx) => {
+        const chosen = quizAnswers[qIdx];
+        if (chosen === item.correct) score++;
+
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-elevated');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'elevated');
+        card.className = 'bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full';
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-col gap-gutter-sm';
+        header.innerHTML = `
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Pertanyaan ${qIdx + 1}</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${item.q}</h3>
+        `;
+        card.appendChild(header);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'flex flex-col gap-gutter-xs';
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => selectQuizOption(qIdx, optIdx);
+
+          let cls = 'text-left px-gutter-md py-gutter-sm rounded border font-body text-body-md transition-colors duration-state-change ';
+          if (chosen === null) {
+            cls += 'bg-surface-container-low border-outline-variant text-on-surface hover:border-primary';
+          } else if (optIdx === item.correct) {
+            cls += 'bg-surface-container-high border-success text-success font-bold';
+          } else if (optIdx === chosen) {
+            cls += 'bg-error-container border-error text-on-error-container';
+          } else {
+            cls += 'bg-surface-container-low border-outline-variant text-on-surface-variant opacity-60';
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span data-design-text-token="body-md">${optText}</span>`;
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        if (chosen !== null) {
+          const fb = document.createElement('div');
+          const isRight = chosen === item.correct;
+          fb.className = isRight
+            ? 'bg-surface-container-lowest border border-success rounded p-gutter-sm text-body-md text-success'
+            : 'bg-surface-container-lowest border border-error rounded p-gutter-sm text-body-md text-error';
+          fb.innerHTML = `<span data-design-text-token="body-md">${isRight ? 'Tepat! ' : 'Belum tepat. '}${item.explain}</span>`;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      document.getElementById('quiz-score').textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    // ==========================================
+    // 5. Google Drive Single Video Manager
+    // ==========================================
+    let currentDriveFileId = '';
+
+    try {
+      const savedId = localStorage.getItem('chomsky_lab_single_drive_video');
+      if (savedId) currentDriveFileId = savedId;
+    } catch (e) {
+      // Sandboxed iframe origin: ignore storage errors
+    }
+
+    function saveDriveVideoId(fileId) {
+      try {
+        if (fileId) {
+          localStorage.setItem('chomsky_lab_single_drive_video', fileId);
+        } else {
+          localStorage.removeItem('chomsky_lab_single_drive_video');
+        }
+      } catch (e) {
+        // Sandboxed iframe origin: ignore storage errors
+      }
+    }
+
+    function extractDriveFileId(rawInput) {
+      const val = (rawInput || '').trim();
+      if (!val) return null;
+      const patterns = [
+        /\/file\/d\/([a-zA-Z0-9_-]{10,})/,
+        /[?&]id=([a-zA-Z0-9_-]{10,})/,
+        /\/d\/([a-zA-Z0-9_-]{10,})/
+      ];
+      for (const re of patterns) {
+        const match = val.match(re);
+        if (match && match[1]) return match[1];
+      }
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(val)) {
+        return val;
+      }
+      return null;
+    }
+
+    function handleAddDriveVideo(event) {
+      event.preventDefault();
+      const urlInput = document.getElementById('gdrive-url-input');
+      const feedback = document.getElementById('gdrive-feedback');
+
+      const fileId = extractDriveFileId(urlInput.value);
+      if (!fileId) {
+        feedback.textContent = 'Tautan tidak dikenali. Pastikan menggunakan link berbagi Google Drive (contoh: https://drive.google.com/file/d/ID_FILE/view).';
+        feedback.className = 'font-body text-body-md text-error';
+        return;
+      }
+
+      currentDriveFileId = fileId;
+      saveDriveVideoId(fileId);
+      feedback.textContent = 'Video berhasil dimuat dari Google Drive.';
+      feedback.className = 'font-body text-body-md text-success';
+      urlInput.value = '';
+      renderSingleDriveVideo();
+    }
+
+    function clearDriveVideo() {
+      currentDriveFileId = '';
+      saveDriveVideoId('');
+      const feedback = document.getElementById('gdrive-feedback');
+      feedback.className = 'font-body text-body-md text-on-surface-variant hidden';
+      renderSingleDriveVideo();
+    }
+
+    function renderSingleDriveVideo() {
+      const emptyState = document.getElementById('gdrive-empty-state');
+      const iframe = document.getElementById('gdrive-iframe');
+      const activeTitle = document.getElementById('gdrive-active-title');
+      const extLink = document.getElementById('gdrive-external-link');
+      const clearBtn = document.getElementById('gdrive-clear-btn');
+
+      if (currentDriveFileId) {
+        emptyState.classList.add('hidden');
+        iframe.src = `https://drive.google.com/file/d/${currentDriveFileId}/preview`;
+        iframe.classList.remove('hidden');
+        activeTitle.textContent = 'Video pembelajaran aktif';
+        extLink.href = `https://drive.google.com/file/d/${currentDriveFileId}/view`;
+        extLink.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        iframe.src = '';
+        iframe.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        activeTitle.textContent = 'Belum ada video dimuat';
+        extLink.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    // Initialize all interactive modules
+    setDerivationTarget(2);
+    loadLBAInput('aabbcc');
+    renderSingleDriveVideo();
+    renderQuiz();
+  </script>
+
+
+</body></html>
