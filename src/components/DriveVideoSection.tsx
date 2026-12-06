@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ExternalLink, Film, PlayCircle } from 'lucide-react';
 import { LEARNING_VIDEO_URL } from '../data/chomskyContent';
 
@@ -7,8 +7,8 @@ type VideoSource =
   | { kind: 'youtube'; embedUrl: string; viewUrl: string }
   | { kind: 'direct'; embedUrl: string; viewUrl: string };
 
-const DRIVE_DESKTOP_WIDTH = 640;
-const DRIVE_DESKTOP_HEIGHT = 360;
+const DRIVE_DESKTOP_WIDTH = 800;
+const DRIVE_DESKTOP_HEIGHT = 450;
 
 function parseVideoSource(rawInput: string): VideoSource | null {
   const val = rawInput.trim();
@@ -67,7 +67,7 @@ export function DriveVideoSection() {
   const frameRef = useRef<HTMLDivElement>(null);
   const [frameWidth, setFrameWidth] = useState<number>(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = frameRef.current;
     if (!el) return;
 
