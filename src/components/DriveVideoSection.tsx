@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Film, PlayCircle } from 'lucide-react';
 import { LEARNING_VIDEO_URL } from '../data/chomskyContent';
 
@@ -5,6 +6,9 @@ type VideoSource =
   | { kind: 'drive'; embedUrl: string; viewUrl: string }
   | { kind: 'youtube'; embedUrl: string; viewUrl: string }
   | { kind: 'direct'; embedUrl: string; viewUrl: string };
+
+const DRIVE_DESKTOP_WIDTH = 640;
+const DRIVE_DESKTOP_HEIGHT = 360;
 
 function parseVideoSource(rawInput: string): VideoSource | null {
   const val = rawInput.trim();
@@ -60,6 +64,32 @@ function parseVideoSource(rawInput: string): VideoSource | null {
 
 export function DriveVideoSection() {
   const videoSource = parseVideoSource(LEARNING_VIDEO_URL);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [frameWidth, setFrameWidth] = useState<number>(0);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+
+    const updateWidth = () => {
+      setFrameWidth(el.clientWidth);
+    };
+
+    updateWidth();
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(updateWidth);
+      observer.observe(el);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, []);
+
+  const shouldScaleDrive =
+    videoSource?.kind === 'drive' && frameWidth > 0 && frameWidth < DRIVE_DESKTOP_WIDTH;
+  const driveScale = shouldScaleDrive ? frameWidth / DRIVE_DESKTOP_WIDTH : 1;
 
   return (
     <section
@@ -86,11 +116,8 @@ export function DriveVideoSection() {
           {videoSource ? (
             <>
               <div
-                className={`relative block w-full bg-black border border-outline-variant rounded overflow-hidden ${
-                  videoSource.kind === 'direct'
-                    ? 'aspect-video'
-                    : 'h-[320px] sm:h-auto sm:aspect-video'
-                }`}
+                ref={frameRef}
+                className="relative block w-full aspect-video bg-black border border-outline-variant rounded overflow-hidden"
               >
                 {videoSource.kind === 'direct' ? (
                   <video
@@ -104,7 +131,20 @@ export function DriveVideoSection() {
                   <iframe
                     src={videoSource.embedUrl}
                     title="Video Pembelajaran Context-Sensitive Grammar & LBA"
-                    className="absolute inset-0 w-full h-full border-0"
+                    className={
+                      shouldScaleDrive
+                        ? 'absolute top-0 left-0 border-0 origin-top-left'
+                        : 'absolute inset-0 w-full h-full border-0'
+                    }
+                    style={
+                      shouldScaleDrive
+                        ? {
+                            width: `${DRIVE_DESKTOP_WIDTH}px`,
+                            height: `${DRIVE_DESKTOP_HEIGHT}px`,
+                            transform: `scale(${driveScale})`,
+                          }
+                        : undefined
+                    }
                     allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                     allowFullScreen
                     referrerPolicy="no-referrer-when-downgrade"
@@ -113,7 +153,7 @@ export function DriveVideoSection() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-xs text-on-surface-variant">
-                <span>Jika pemutar terpotong di layar kecil, buka langsung di tab penuh:</span>
+                <span>Untuk tampilan layar penuh paling nyaman di HP, buka di tab baru:</span>
                 <a
                   href={videoSource.viewUrl}
                   target="_blank"
