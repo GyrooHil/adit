@@ -85,7 +85,13 @@ export function DriveVideoSection() {
         <div className="w-full max-w-5xl mx-auto bg-surface-container border border-outline-variant rounded-md p-2 sm:p-6 flex flex-col gap-3">
           {videoSource ? (
             <>
-              <div className="relative block w-full aspect-video min-h-[200px] bg-surface-container-lowest border border-outline-variant rounded overflow-hidden">
+              <div
+                className={`relative block w-full bg-black border border-outline-variant rounded overflow-hidden ${
+                  videoSource.kind === 'direct'
+                    ? 'aspect-video'
+                    : 'h-[320px] sm:h-auto sm:aspect-video'
+                }`}
+              >
                 {videoSource.kind === 'direct' ? (
                   <video
                     src={videoSource.embedUrl}
