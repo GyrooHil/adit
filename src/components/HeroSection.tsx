@@ -1,78 +1,186 @@
-import { BookOpen, Cpu, GraduationCap } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowRight, Cpu, Layers } from 'lucide-react';
+import { HeroParticles } from './HeroParticles';
+import { Magnetic } from './Magnetic';
+
+const MARQUEE_ITEMS = [
+  'Tipe 1 · Context-Sensitive Grammar',
+  'αAβ → αγβ',
+  'Syarat Non-Contracting |u| ≤ |v|',
+  'L = { aⁿbⁿcⁿ | n ≥ 1 }',
+  'Linear Bounded Automata (LBA)',
+  'Batas Pita # ... $',
+  'Tukar Konteks CB → BC',
+  'Memori Linear O(n)',
+];
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function HeroSection() {
   return (
-    <section className="border-b border-outline-variant bg-surface-container-low">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7 flex flex-col gap-6">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wide text-secondary">
-            <BookOpen className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
-            <span>Teori Bahasa &amp; Otomata</span>
-            <span aria-hidden="true" className="text-outline">·</span>
-            <span>Hierarki Chomsky Tipe 1</span>
-          </div>
+    <section className="relative overflow-hidden border-b border-outline-variant bg-surface pt-14 pb-10 sm:pt-20 sm:pb-14">
+      {/* Interactive Magnetic Starlight Particle Field */}
+      <HeroParticles />
 
-          <h1 className="font-display text-3xl lg:text-4xl font-bold leading-tight text-on-surface text-balance">
-            Memahami <span className="text-primary block">Context-Sensitive Grammar</span> &amp; Linear Bounded Automata
-          </h1>
+      {/* Subtle Top Spotlight Glow */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.75, 1, 0.75] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(245,246,248,0.12),transparent_75%)]"
+      />
 
-          <p className="font-body text-base leading-relaxed text-on-surface-variant max-w-prose text-pretty">
-            Pelajari bagaimana tata bahasa formal peka-konteks mengganti simbol berdasarkan tetangganya, mengapa ia lebih
-            kuat daripada Regular dan Context-Free Grammar, serta bagaimana pita terbatas LBA mengenalinya.
-          </p>
+      {/* Architectural Ribbed Horizon SVG Curves */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-10 h-72 sm:h-96 flex items-end justify-center overflow-hidden opacity-80"
+      >
+        <svg
+          viewBox="0 0 1440 360"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full max-w-[1600px] h-full object-cover"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="horizonStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.02)" />
+              <stop offset="50%" stopColor="rgba(255,255,255,0.24)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
+            </linearGradient>
+            <radialGradient id="centerBeam" cx="50%" cy="35%" r="50%">
+              <stop offset="0%" stopColor="rgba(255,255,255,0.18)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="720" cy="140" rx="420" ry="140" fill="url(#centerBeam)" />
+          {Array.from({ length: 14 }).map((_, i) => {
+            const offset = i * 14;
+            return (
+              <path
+                key={i}
+                d={`M -40 ${40 + offset * 0.6} Q 720 ${330 - offset * 0.5} 1480 ${40 + offset * 0.6}`}
+                stroke="url(#horizonStroke)"
+                strokeWidth="1"
+              />
+            );
+          })}
+        </svg>
+      </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-sm text-on-surface-variant">
-            <span>Disusun oleh</span>
-            <strong className="font-bold text-on-surface">Muh. Aditya</strong>
-            <span aria-hidden="true" className="text-outline">·</span>
-            <span className="font-mono text-secondary tabular-nums">NIM D121251104</span>
-          </div>
+      <div className="relative z-10 max-w-5xl mx-auto px-4 lg:px-8 flex flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+          className="inline-flex flex-wrap items-center justify-center gap-2 text-xs font-medium tracking-wide text-secondary mb-5"
+        >
+          <span>Teori Bahasa &amp; Otomata</span>
+          <span aria-hidden="true" className="text-outline">·</span>
+          <span>Hierarki Chomsky Tipe 1</span>
+          <span aria-hidden="true" className="text-outline">·</span>
+          <span className="text-on-surface font-semibold">Muh. Aditya</span>
+          <span aria-hidden="true" className="text-outline">·</span>
+          <span className="font-mono text-secondary tabular-nums">D121251104</span>
+        </motion.div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#definisi"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-primary text-on-primary text-sm font-bold hover:bg-primary-container transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
+          className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-on-surface text-balance max-w-4xl"
+        >
+          Context-Sensitive Grammar
+          <span className="block text-secondary font-bold mt-1">&amp; Linear Bounded Automata</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT_EXPO }}
+          className="mt-5 font-body text-base sm:text-lg leading-relaxed text-on-surface-variant max-w-2xl text-pretty"
+        >
+          Tata bahasa formal peka-konteks yang mengganti simbol berdasarkan tetangganya dan dikenali oleh mesin pita
+          terbatas sepanjang input.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT_EXPO }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-3"
+        >
+          <Magnetic strength={0.32}>
+            <motion.a
+              href="#video-pembelajaran"
+              whileHover={{ y: -2, boxShadow: '0 0 26px rgba(245,246,248,0.32)' }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.15 }}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary text-sm font-bold hover:bg-primary-container transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <GraduationCap className="w-4 h-4" aria-hidden="true" />
               <span>Mulai Belajar</span>
-            </a>
-            <a
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </motion.a>
+          </Magnetic>
+
+          <Magnetic strength={0.32}>
+            <motion.a
               href="#lba-visualizer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded bg-surface-container-high text-secondary border border-outline-variant text-sm font-bold hover:bg-surface-container-highest transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              whileHover={{ y: -2, boxShadow: '0 0 22px rgba(245,246,248,0.16)' }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.15 }}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container border border-outline-variant text-on-surface text-sm font-bold hover:border-outline hover:bg-surface-container-high transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Cpu className="w-4 h-4" aria-hidden="true" />
               <span>Coba Pita LBA</span>
-            </a>
-          </div>
-        </div>
+            </motion.a>
+          </Magnetic>
+        </motion.div>
 
-        <div className="lg:col-span-5">
-          <article className="bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-4">
-            <header className="flex items-center justify-between gap-4 border-b border-outline-variant pb-3">
-              <h2 className="font-title text-base font-bold text-primary">Inti Aturan Produksi Tipe 1</h2>
-              <span className="text-xs font-bold text-secondary whitespace-nowrap shrink-0">Non-Contracting</span>
-            </header>
-
-            <div className="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-2">
-              <div className="font-mono text-lg font-semibold text-primary text-center tracking-wide">
+        {/* Floating Magnetic Central Core Node Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.3, ease: EASE_OUT_EXPO }}
+          className="mt-14 mb-12 relative flex items-center justify-center"
+        >
+          <motion.div
+            aria-hidden="true"
+            animate={{ scale: [0.95, 1.1, 0.95], opacity: [0.55, 0.95, 0.55] }}
+            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(245,246,248,0.22)_0%,transparent_70%)] blur-xl"
+          />
+          <Magnetic strength={0.22}>
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+              whileHover={{ scale: 1.04, borderColor: 'rgba(245,246,248,0.55)' }}
+              className="relative bg-surface-container/90 backdrop-blur-md border border-outline-variant rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col items-center gap-2 cursor-default"
+            >
+              <div className="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-[0_0_20px_rgba(245,246,248,0.3)]">
+                <Layers className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <div className="font-mono text-base sm:text-lg font-semibold text-primary tracking-wide pt-1">
                 α A β → α γ β
               </div>
-              <p className="font-mono text-sm font-medium text-secondary text-center">
-                syarat: |αAβ| ≤ |αγβ| dan γ ≠ ε
-              </p>
-            </div>
+              <span className="font-mono text-xs text-on-surface-variant">|αAβ| ≤ |αγβ| · γ ≠ ε</span>
+            </motion.div>
+          </Magnetic>
+        </motion.div>
+      </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="bg-surface-container-low border border-outline-variant rounded p-3">
-                <span className="text-xs font-bold text-on-surface-variant block mb-1">Contoh Bahasa Klasik</span>
-                <span className="font-mono text-sm font-medium text-on-surface">L = &#123; aⁿbⁿcⁿ | n ≥ 1 &#125;</span>
-              </div>
-              <div className="bg-surface-container-low border border-outline-variant rounded p-3">
-                <span className="text-xs font-bold text-on-surface-variant block mb-1">Otomata Pengenal</span>
-                <span className="font-mono text-sm font-medium text-on-surface">Linear Bounded Automata</span>
-              </div>
+      {/* Infinite Concept Marquee Strip */}
+      <div className="relative z-10 mt-2 border-t border-outline-variant/60 pt-5 overflow-hidden">
+        <div className="flex w-max animate-marquee">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+            <div
+              key={`${idx}-${item}`}
+              className="flex items-center gap-6 px-6 text-xs sm:text-sm font-mono text-on-surface-variant whitespace-nowrap"
+            >
+              <span>{item}</span>
+              <span aria-hidden="true" className="text-outline">·</span>
             </div>
-          </article>
+          ))}
         </div>
       </div>
     </section>

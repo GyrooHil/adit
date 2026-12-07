@@ -2,41 +2,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #F2CA50;
-  --color-on-primary: #3C2F00;
-  --color-primary-container: #D4AF37;
-  --color-on-primary-container: #241A00;
-  --color-secondary: #DAC58D;
-  --color-on-secondary: #3C2F05;
-  --color-secondary-container: #544519;
-  --color-on-secondary-container: #F7E1A6;
-  --color-tertiary: #BFCDFF;
-  --color-on-tertiary: #082B72;
-  --color-error: #FFB4AB;
-  --color-on-error: #690005;
-  --color-error-container: #93000A;
-  --color-on-error-container: #FFDAD6;
-  --color-success: #9CD67D;
-  --color-on-success: #133800;
-  --color-background: #16130B;
-  --color-on-background: #EAE1D4;
-  --color-surface: #16130B;
-  --color-surface-container-lowest: #110E07;
-  --color-surface-container-low: #1F1B13;
-  --color-surface-container: #231F17;
-  --color-surface-container-high: #2D2A21;
-  --color-surface-container-highest: #38342B;
-  --color-on-surface: #EAE1D4;
-  --color-on-surface-variant: #D0C5AF;
-  --color-outline: #99907C;
-  --color-outline-variant: #4D4635;
+  --color-primary: #F5F6F8;
+  --color-on-primary: #090A0D;
+  --color-primary-container: #D8DCE3;
+  --color-on-primary-container: #090A0D;
+  --color-secondary: #B4B9C4;
+  --color-on-secondary: #0E1015;
+  --color-secondary-container: #1A1D24;
+  --color-on-secondary-container: #E6E9EF;
+  --color-tertiary: #93C5FD;
+  --color-on-tertiary: #082040;
+  --color-error: #FDA4AF;
+  --color-on-error: #4C0519;
+  --color-error-container: #3B0D18;
+  --color-on-error-container: #FFE4E6;
+  --color-success: #86EFAC;
+  --color-on-success: #052E16;
+  --color-background: #050608;
+  --color-on-background: #F4F5F7;
+  --color-surface: #050608;
+  --color-surface-container-lowest: #08090C;
+  --color-surface-container-low: #0B0D11;
+  --color-surface-container: #101217;
+  --color-surface-container-high: #171A21;
+  --color-surface-container-highest: #1F232C;
+  --color-on-surface: #F4F5F7;
+  --color-on-surface-variant: #9CA3B0;
+  --color-outline: #4B5261;
+  --color-outline-variant: #222631;
 
-  --font-display: "STIX Two Text", Georgia, serif;
-  --font-headline: "STIX Two Text", Georgia, serif;
-  --font-title: "Lato", system-ui, sans-serif;
-  --font-body: "Lato", system-ui, sans-serif;
-  --font-label: "Lato", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-label: "DM Sans", system-ui, sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, monospace;
+}
+
+@keyframes chomsky-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: chomsky-marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

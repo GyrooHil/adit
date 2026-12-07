@@ -1,5 +1,9 @@
+import { motion } from 'motion/react';
 import { ExternalLink, Film, PlayCircle } from 'lucide-react';
 import { LEARNING_VIDEO_URL } from '../data/chomskyContent';
+
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const SCROLL_VIEWPORT = { once: false, amount: 'some' } as const;
 
 type VideoSource =
   | { kind: 'drive'; embedUrl: string; viewUrl: string }
@@ -64,28 +68,43 @@ export function DriveVideoSection() {
   return (
     <section
       id="video-pembelajaran"
-      className="max-w-7xl mx-auto px-4 lg:px-8 py-12 border-b border-outline-variant"
+      className="max-w-7xl mx-auto px-4 lg:px-8 py-16 sm:py-20 border-b border-outline-variant"
     >
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1.5">
-            <h2 className="font-headline text-2xl lg:text-4xl font-bold text-on-surface text-balance">
-              Video Pembelajaran
-            </h2>
-            <p className="font-body text-base leading-relaxed text-on-surface-variant max-w-prose">
-              Simak penjelasan video mengenai Context-Sensitive Grammar dan cara kerja pita terbatas pada Linear
-              Bounded Automata sebelum mencoba simulator di bawah.
-            </p>
-          </div>
-          <span className="font-mono text-xs font-medium text-secondary whitespace-nowrap shrink-0">
-            Materi Pengantar · Tipe 1 CSG &amp; LBA
+      <div className="flex flex-col gap-10">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={SCROLL_VIEWPORT}
+          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+          className="flex flex-col items-center text-center gap-3 max-w-2xl mx-auto"
+        >
+          <span className="font-mono text-xs tracking-wide text-secondary">
+            Materi Video · Tipe 1 CSG &amp; LBA
           </span>
-        </div>
+          <h2 className="font-headline text-3xl lg:text-4xl font-bold text-on-surface text-balance">
+            Video Pembelajaran
+          </h2>
+          <p className="font-body text-base leading-relaxed text-on-surface-variant text-pretty">
+            Simak penjelasan video mengenai Context-Sensitive Grammar dan cara kerja pita terbatas pada Linear Bounded
+            Automata sebelum mencoba simulator di bawah.
+          </p>
+        </motion.div>
 
-        <div className="w-full max-w-5xl mx-auto bg-surface-container border border-outline-variant rounded-md p-3 sm:p-6 flex flex-col gap-3">
+        <motion.div
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={SCROLL_VIEWPORT}
+          transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
+          className="w-full max-w-5xl mx-auto bg-surface-container border border-outline-variant rounded-2xl p-3 sm:p-5 flex flex-col gap-3 relative overflow-hidden"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(ellipse_60%_100%_at_50%_0%,rgba(255,255,255,0.06),transparent)]"
+          />
+
           {videoSource ? (
             <>
-              <div className="relative block w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+              <div className="relative block w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
                 {videoSource.kind === 'direct' ? (
                   <video
                     src={videoSource.embedUrl}
@@ -106,21 +125,23 @@ export function DriveVideoSection() {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-on-surface-variant">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-xs text-on-surface-variant">
                 <span>Video Pembelajaran CSG &amp; LBA</span>
-                <a
+                <motion.a
                   href={videoSource.viewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  whileHover={{ x: 2 }}
+                  transition={{ duration: 0.15 }}
                   className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary rounded"
                 >
                   <span>{videoSource.kind === 'youtube' ? 'Tonton di YouTube' : 'Buka Video'}</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
+                </motion.a>
               </div>
             </>
           ) : (
-            <div className="w-full aspect-video min-h-[220px] bg-surface-container-lowest border border-outline-variant rounded flex items-center justify-center p-6 sm:p-10">
+            <div className="w-full aspect-video min-h-[220px] bg-surface-container-lowest border border-outline-variant rounded-xl flex items-center justify-center p-6 sm:p-10">
               <div className="flex flex-col items-center justify-center text-center gap-4 max-w-lg">
                 <span className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-surface-container-high border border-outline-variant text-primary">
                   <Film className="w-7 h-7 sm:w-8 sm:h-8" aria-hidden="true" />
@@ -136,7 +157,7 @@ export function DriveVideoSection() {
                 </div>
                 <a
                   href="#simulator-produksi"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-container-high text-primary border border-outline-variant text-sm font-bold hover:border-primary transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-primary border border-outline-variant text-sm font-bold hover:border-outline transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   <PlayCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Lanjut ke Simulator Interaktif</span>
@@ -144,7 +165,7 @@ export function DriveVideoSection() {
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
