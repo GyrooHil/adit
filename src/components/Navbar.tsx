@@ -89,11 +89,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 bg-surface/85 backdrop-blur-md border-b border-outline-variant">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 py-3 flex items-center justify-between gap-2 md:gap-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
         <a
           href="#top"
           onClick={() => handleOpenLink('video-pembelajaran')}
-          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="justify-self-start inline-flex items-center gap-2.5 h-9 whitespace-nowrap shrink-0 rounded-lg group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <motion.span
             whileHover={{ rotate: -6, scale: 1.05 }}
@@ -111,7 +111,7 @@ export function Navbar() {
         <nav
           aria-label="Navigasi Materi"
           onMouseLeave={() => setHoveredId(null)}
-          className="hidden md:flex items-center gap-1.5"
+          className="hidden md:flex md:justify-self-center items-center gap-1 lg:gap-1.5"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
@@ -124,7 +124,7 @@ export function Navbar() {
                 onMouseEnter={() => setHoveredId(link.id)}
                 onClick={() => handleOpenLink(link.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`relative px-2.5 lg:px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive ? 'text-primary font-semibold' : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
@@ -163,7 +163,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="md:justify-self-end flex items-center gap-2 shrink-0">
           <motion.a
             href="#simulator-produksi"
             onClick={() => handleOpenLink('simulator-produksi')}
@@ -185,7 +185,7 @@ export function Navbar() {
                 ? { duration: 2, repeat: Infinity, ease: 'easeInOut' }
                 : { duration: 0.2 }
             }
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 rounded-full bg-primary text-on-primary text-xs sm:text-sm font-bold hover:bg-primary-container transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-full bg-primary text-on-primary text-xs sm:text-sm font-bold hover:bg-primary-container transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" aria-hidden="true" />
             <span>Buka Simulator</span>
