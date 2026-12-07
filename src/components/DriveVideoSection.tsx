@@ -104,7 +104,10 @@ export function DriveVideoSection() {
 
           {videoSource ? (
             <>
-              <div className="relative block w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+              <div
+                data-no-flashlight="true"
+                className="relative block w-full aspect-video bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden"
+              >
                 {videoSource.kind === 'direct' ? (
                   <video
                     src={videoSource.embedUrl}
