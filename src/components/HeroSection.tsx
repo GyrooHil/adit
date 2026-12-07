@@ -27,13 +27,13 @@ export function HeroSection() {
         aria-hidden="true"
         animate={{ opacity: [0.55, 0.9, 0.55], scale: [1, 1.04, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -top-20 left-1/4 w-[460px] h-[340px] rounded-full bg-[radial-gradient(circle,rgba(147,197,253,0.10)_0%,rgba(129,140,248,0.04)_48%,transparent_72%)] blur-3xl"
+        className="pointer-events-none absolute -top-20 left-1/4 w-[480px] h-[360px] rounded-full bg-[radial-gradient(circle,rgba(147,197,253,0.11)_0%,rgba(129,140,248,0.04)_46%,transparent_70%)] transform-gpu"
       />
       <motion.div
         aria-hidden="true"
         animate={{ opacity: [0.45, 0.8, 0.45] }}
         transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute top-10 right-1/5 w-[380px] h-[300px] rounded-full bg-[radial-gradient(circle,rgba(226,232,240,0.08)_0%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute top-10 right-1/5 w-[400px] h-[320px] rounded-full bg-[radial-gradient(circle,rgba(226,232,240,0.09)_0%,transparent_68%)] transform-gpu"
       />
 
       {/* Subtle Top Spotlight Glow */}
