@@ -18,22 +18,36 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden border-b border-outline-variant bg-surface pt-14 pb-10 sm:pt-20 sm:pb-14">
+    <section className="relative overflow-hidden border-b border-outline-variant bg-[radial-gradient(ellipse_110%_75%_at_50%_0%,#0e1526_0%,#06080e_58%,#040507_100%)] pt-14 pb-10 sm:pt-20 sm:pb-14">
       {/* Interactive Magnetic Starlight Particle Field */}
       <HeroParticles />
+
+      {/* Outer Space Distant Nebula Glows */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.55, 0.9, 0.55], scale: [1, 1.04, 1] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-20 left-1/4 w-[460px] h-[340px] rounded-full bg-[radial-gradient(circle,rgba(147,197,253,0.10)_0%,rgba(129,140,248,0.04)_48%,transparent_72%)] blur-3xl"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: [0.45, 0.8, 0.45] }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute top-10 right-1/5 w-[380px] h-[300px] rounded-full bg-[radial-gradient(circle,rgba(226,232,240,0.08)_0%,transparent_70%)] blur-3xl"
+      />
 
       {/* Subtle Top Spotlight Glow */}
       <motion.div
         aria-hidden="true"
         animate={{ opacity: [0.75, 1, 0.75] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(245,246,248,0.12),transparent_75%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(245,246,248,0.14),transparent_75%)]"
       />
 
-      {/* Architectural Ribbed Horizon SVG Curves */}
+      {/* Planetary Orbit Horizon SVG Curves */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-10 h-72 sm:h-96 flex items-end justify-center overflow-hidden opacity-80"
+        className="pointer-events-none absolute inset-x-0 bottom-10 h-72 sm:h-96 flex items-end justify-center overflow-hidden opacity-85"
       >
         <svg
           viewBox="0 0 1440 360"
@@ -44,16 +58,17 @@ export function HeroSection() {
         >
           <defs>
             <linearGradient id="horizonStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.02)" />
-              <stop offset="50%" stopColor="rgba(255,255,255,0.24)" />
-              <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
+              <stop offset="0%" stopColor="rgba(147,197,253,0.02)" />
+              <stop offset="50%" stopColor="rgba(226,232,240,0.28)" />
+              <stop offset="100%" stopColor="rgba(147,197,253,0.02)" />
             </linearGradient>
             <radialGradient id="centerBeam" cx="50%" cy="35%" r="50%">
-              <stop offset="0%" stopColor="rgba(255,255,255,0.18)" />
+              <stop offset="0%" stopColor="rgba(191,219,254,0.20)" />
+              <stop offset="55%" stopColor="rgba(255,255,255,0.08)" />
               <stop offset="100%" stopColor="rgba(255,255,255,0)" />
             </radialGradient>
           </defs>
-          <ellipse cx="720" cy="140" rx="420" ry="140" fill="url(#centerBeam)" />
+          <ellipse cx="720" cy="140" rx="440" ry="150" fill="url(#centerBeam)" />
           {Array.from({ length: 14 }).map((_, i) => {
             const offset = i * 14;
             return (

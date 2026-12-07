@@ -9,6 +9,7 @@ import { HeroSection } from './components/HeroSection';
 import { LbaVisualizer } from './components/LbaVisualizer';
 import { Navbar } from './components/Navbar';
 import { QuizSection } from './components/QuizSection';
+import { ShootingStarsBackdrop } from './components/ShootingStarsBackdrop';
 
 export default function App() {
   return (
@@ -18,12 +19,17 @@ export default function App() {
         <Navbar />
         <main id="top" className="flex-1">
           <HeroSection />
-          <DriveVideoSection />
-          <DefinitionSection />
-          <ComparisonSection />
-          <DerivationSimulator />
-          <LbaVisualizer />
-          <QuizSection />
+          <div className="relative">
+            <ShootingStarsBackdrop />
+            <div className="relative z-10">
+              <DriveVideoSection />
+              <DefinitionSection />
+              <ComparisonSection />
+              <DerivationSimulator />
+              <LbaVisualizer />
+              <QuizSection />
+            </div>
+          </div>
         </main>
         <Footer />
       </div>
