@@ -1,4 +1,6 @@
 import { MotionConfig } from 'motion/react';
+import { ApplicationsSection } from './components/ApplicationsSection';
+import { CflSection } from './components/CflSection';
 import { ComparisonSection } from './components/ComparisonSection';
 import { CursorFlashlight } from './components/CursorFlashlight';
 import { DefinitionSection } from './components/DefinitionSection';
@@ -24,9 +26,11 @@ export default function App() {
             <div className="relative z-10">
               <DriveVideoSection />
               <DefinitionSection />
+              <CflSection />
               <ComparisonSection />
               <DerivationSimulator />
               <LbaVisualizer />
+              <ApplicationsSection />
               <QuizSection />
             </div>
           </div>

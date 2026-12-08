@@ -4,18 +4,22 @@ import { Menu, Network, Play, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '#video-pembelajaran', id: 'video-pembelajaran', label: 'Video' },
-  { href: '#definisi', id: 'definisi', label: 'Apa itu CSG?' },
+  { href: '#definisi', id: 'definisi', label: 'Konsep CSG' },
+  { href: '#cfl-pda', id: 'cfl-pda', label: 'CFL & PDA' },
   { href: '#perbandingan', id: 'perbandingan', label: 'Perbandingan' },
   { href: '#lba-visualizer', id: 'lba-visualizer', label: 'Mesin LBA' },
+  { href: '#pemanfaatan', id: 'pemanfaatan', label: 'Pemanfaatan' },
   { href: '#kuis', id: 'kuis', label: 'Kuis' },
 ];
 
 const TRACKED_SECTIONS = [
   'video-pembelajaran',
   'definisi',
+  'cfl-pda',
   'perbandingan',
   'simulator-produksi',
   'lba-visualizer',
+  'pemanfaatan',
   'kuis',
 ];
 
@@ -89,7 +93,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 bg-surface/85 backdrop-blur-md border-b border-outline-variant">
-      <div className="w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4">
         <a
           href="#top"
           onClick={() => handleOpenLink('video-pembelajaran')}
@@ -111,7 +115,7 @@ export function Navbar() {
         <nav
           aria-label="Navigasi Materi"
           onMouseLeave={() => setHoveredId(null)}
-          className="hidden md:flex md:justify-self-center items-center gap-1 lg:gap-1.5"
+          className="hidden lg:flex lg:justify-self-center items-center gap-1"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
@@ -124,7 +128,7 @@ export function Navbar() {
                 onMouseEnter={() => setHoveredId(link.id)}
                 onClick={() => handleOpenLink(link.id)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative px-2.5 lg:px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`relative px-2.5 xl:px-3 py-2 rounded-lg text-xs xl:text-sm font-medium transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                   isActive ? 'text-primary font-semibold' : 'text-on-surface-variant hover:text-on-surface'
                 }`}
               >
@@ -163,7 +167,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="md:justify-self-end flex items-center gap-2 shrink-0">
+        <div className="lg:justify-self-end flex items-center gap-2 shrink-0">
           <motion.a
             href="#simulator-produksi"
             onClick={() => handleOpenLink('simulator-produksi')}
@@ -196,7 +200,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className={`md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-primary ${
+            className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-primary ${
               mobileMenuOpen
                 ? 'border-primary bg-surface-container-highest text-primary shadow-[0_0_20px_rgba(245,246,248,0.28)]'
                 : 'border-outline-variant bg-surface-container-high text-on-surface hover:border-outline'
@@ -215,7 +219,7 @@ export function Navbar() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
             aria-label="Navigasi Mobile"
-            className="md:hidden relative overflow-hidden border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-4 py-3 flex flex-col gap-1.5"
+            className="lg:hidden relative overflow-hidden border-t border-outline-variant bg-surface-container-low/95 backdrop-blur-md px-4 py-3 flex flex-col gap-1.5"
           >
             <motion.div
               aria-hidden="true"
